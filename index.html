@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>Информатика 7-8 класс</title>
+
+    <!-- Telegram Web App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+
+    <div class="app-container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <header class="header">
+                <div class="logo">💻</div>
+                <h1 class="app-title">Информатика</h1>
+                <p class="app-subtitle">Тесты для 7-8 классов</p>
+            </header>
+
+            <!-- Stats Dashboard -->
+            <div class="stats-dashboard">
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" id="totalTests">0</div>
+                    <div class="stat-label">Тестов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="totalScore">0</div>
+                    <div class="stat-label">Очков</div>
+                </div>
+                <div class="stat-card" onclick="app.showScreen('analytics')" style="cursor: pointer;">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">Точность</div>
+                </div>
+            </div>
+
+            <!-- Analytics Button -->
+            <button class="analytics-btn" onclick="app.showScreen('analytics')">
+                📊 Аналитика и прогресс
+            </button>
+
+            <!-- Topics -->
+            <section class="topics-section">
+                <h2 class="section-title">📚 Выберите тему</h2>
+                <div class="topics-grid" id="topicsGrid">
+                    <!-- Topics will be rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Achievements -->
+            <section class="achievements-section">
+                <h2 class="section-title">🏆 Достижения</h2>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Achievements will be rendered by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Analytics Screen -->
+        <div id="analyticsScreen" class="screen">
+            <div class="quiz-header">
+                <button class="back-btn" id="analyticsBackBtn">←</button>
+                <div class="quiz-topic-name">Аналитика</div>
+                <div class="topic-menu-icon">📊</div>
+            </div>
+
+            <!-- Progress Chart -->
+            <section class="analytics-section">
+                <h3 class="analytics-title">📈 Прогресс по дням</h3>
+                <div class="progress-chart" id="progressChart">
+                    <!-- Chart will be rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Weak Topics -->
+            <section class="analytics-section">
+                <h3 class="analytics-title">⚠️ Слабые темы</h3>
+                <div class="weak-topics" id="weakTopics">
+                    <!-- Weak topics will be rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Test History -->
+            <section class="analytics-section">
+                <h3 class="analytics-title">📋 История тестов</h3>
+                <div class="test-history" id="testHistory">
+                    <!-- History will be rendered by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Topic Menu Screen -->
+        <div id="topicMenuScreen" class="screen">
+            <div class="quiz-header">
+                <button class="back-btn" id="topicMenuBackBtn">←</button>
+                <div class="quiz-topic-name" id="topicMenuName">Тема</div>
+                <div class="topic-menu-icon" id="topicMenuIcon">📚</div>
+            </div>
+
+            <div class="topic-menu-content">
+                <div class="topic-menu-card" id="theoryCard">
+                    <div class="topic-menu-card-icon">📖</div>
+                    <div class="topic-menu-card-info">
+                        <div class="topic-menu-card-title">Изучить теорию</div>
+                        <div class="topic-menu-card-desc">Материалы и примеры</div>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-menu-card" id="practiceCard">
+                    <div class="topic-menu-card-icon">🎯</div>
+                    <div class="topic-menu-card-info">
+                        <div class="topic-menu-card-title">Режим обучения</div>
+                        <div class="topic-menu-card-desc">Без таймера, с подсказками</div>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+
+                <div class="topic-menu-card" id="testCard">
+                    <div class="topic-menu-card-icon">⏱️</div>
+                    <div class="topic-menu-card-info">
+                        <div class="topic-menu-card-title">Тест на время</div>
+                        <div class="topic-menu-card-desc">30 секунд на вопрос</div>
+                    </div>
+                    <div class="topic-arrow">→</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theory Screen -->
+        <div id="theoryScreen" class="screen">
+            <div class="quiz-header">
+                <button class="back-btn" id="theoryBackBtn">←</button>
+                <div class="quiz-topic-name" id="theoryTopicName">Теория</div>
+                <div class="theory-progress" id="theoryProgress">1/4</div>
+            </div>
+
+            <div class="theory-content" id="theoryContent">
+                <!-- Theory content will be rendered by JS -->
+            </div>
+
+            <div class="theory-navigation">
+                <button class="btn btn-secondary" id="theoryPrevBtn">← Назад</button>
+                <button class="btn btn-primary" id="theoryNextBtn">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <button class="back-btn" id="backBtn">←</button>
+                <div class="quiz-topic-name" id="quizTopicName">Тема</div>
+                <div class="quiz-timer" id="timerDisplay">⏱ 30с</div>
+            </div>
+
+            <!-- Learning Mode Badge -->
+            <div class="learning-mode-badge" id="learningModeBadge" style="display: none;">
+                📖 Режим обучения
+            </div>
+
+            <div class="quiz-progress">
+                <div class="progress-info">
+                    <span id="progressText">Вопрос 1 из 10</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">Вопрос 1</div>
+                <div class="question-text" id="questionText">
+                    Текст вопроса
+                </div>
+            </div>
+
+            <div class="answers-container" id="answersContainer">
+                <!-- Answers will be rendered by JS -->
+            </div>
+
+            <!-- Explanation Card (shown after answering in learning mode) -->
+            <div class="explanation-card" id="explanationCard" style="display: none;">
+                <div class="explanation-title">💡 Объяснение</div>
+                <div class="explanation-text" id="explanationText"></div>
+                <button class="btn btn-primary" id="nextQuestionBtn">Следующий вопрос →</button>
+            </div>
+
+            <!-- Hint Button (learning mode only) -->
+            <button class="hint-btn" id="hintBtn" style="display: none;">
+                💡 Подсказка
+            </button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <div class="results-icon" id="resultsIcon">🎉</div>
+                <h2 class="results-title" id="resultsTitle">Отлично!</h2>
+                <p class="results-subtitle" id="resultsSubtitle">Хороший результат!</p>
+
+                <div class="results-score">
+                    <div class="score-circle" id="scoreCircle">
+                        <div class="score-value" id="scoreValue">0%</div>
+                    </div>
+
+                    <div class="score-details">
+                        <div class="score-detail correct">
+                            <div class="score-detail-value" id="correctCount">0</div>
+                            <div class="score-detail-label">Правильных</div>
+                        </div>
+                        <div class="score-detail wrong">
+                            <div class="score-detail-value" id="wrongCount">0</div>
+                            <div class="score-detail-label">Ошибок</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="retryBtn">
+                    🔄 Пройти ещё раз
+                </button>
+                <button class="btn btn-secondary" id="homeBtn">
+                    🏠 К темам
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
